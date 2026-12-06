@@ -93,3 +93,57 @@ export async function updateStatus(prevState, formData) {
   revalidatePath("/editor");
   return { ok: true, message: "Status updated" };
 }
+
+// Must 3: the editor adds a numbered source (publisher, title, date, link).
+export async function addSource(prevState, formData) {
+  const values = {
+    number: String(formData.get("number") ?? "").trim(),
+    publisher: String(formData.get("publisher") ?? "").trim(),
+    title: String(formData.get("title") ?? "").trim(),
+    published_on: String(formData.get("published_on") ?? "").trim(),
+    url: String(formData.get("url") ?? "").trim(),
+  };
+
+  const errors = {};
+  const number = Number(values.number);
+  if (!values.number) errors.number = "Enter the source number, like 1.";
+  else if (!Number.isInteger(number) || number < 1 || number > 999) errors.number = "The source number must be a whole number from 1 to 999.";
+  if (!values.publisher) errors.publisher = "Enter the publisher.";
+  else if (values.publisher.length > 120) errors.publisher = "Keep the publisher to 120 characters or less.";
+  if (!values.title) errors.title = "Enter the title of the article or document.";
+  else if (values.title.length > 250) errors.title = "Keep the title to 250 characters or less.";
+  if (values.published_on && (!/^\d{4}-\d{2}-\d{2}$/.test(values.published_on) || Number.isNaN(Date.parse(values.published_on)))) {
+    errors.published_on = "Enter a real date.";
+  }
+  if (!values.url) errors.url = "Enter the link to the source.";
+  else {
+    let parsed = null;
+    try { parsed = new URL(values.url); } catch {}
+    if (!parsed || parsed.protocol !== "https:") errors.url = "Enter a full link that starts with https://";
+  }
+
+  const story = await getStory();
+  if (!story) return { ok: false, errors: { form: "The story is missing from the database. Run schema.sql in Neon." }, values };
+
+  if (!errors.number) {
+    const taken = await sql`select 1 from sources where story_id = ${story.id} and number = ${number}`;
+    if (taken.length > 0) errors.number = `Source [${number}] already exists. Use the next free number.`;
+  }
+
+  if (Object.keys(errors).length > 0) return { ok: false, errors, values };
+
+  try {
+    await sql`
+      insert into sources (story_id, number, publisher, title, published_on, url)
+      values (${story.id}, ${number}, ${values.publisher}, ${values.title},
+              ${values.published_on || null}, ${values.url})`;
+  } catch (error) {
+    console.error("Saving the source failed:", error);
+    return { ok: false, errors: { form: "We couldn't save the source. Please try again." }, values };
+  }
+
+  revalidatePath("/sources");
+  revalidatePath("/accounts");
+  revalidatePath("/editor");
+  return { ok: true, errors: {}, values: {}, savedNumber: number, savedAt: Date.now() };
+}

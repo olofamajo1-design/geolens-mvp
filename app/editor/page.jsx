@@ -2,11 +2,12 @@ import { connection } from "next/server";
 import { getStory, sql } from "../../lib/db";
 import StatusBadge from "../components/StatusBadge";
 import AccountForm from "./AccountForm";
+import SourceForm from "./SourceForm";
 import StatusForm from "./StatusForm";
 
 export const metadata = { title: "Editor | GeoLens" };
 
-// Editor page: add each side's account (Must 1) and change a claim's status (Must 2).
+// Editor page: add each side's account (Must 1), change a claim's status (Must 2) and add sources (Must 3).
 // Assignment 8 adds sign-in so only the editor can open it.
 export default async function EditorPage() {
   await connection(); // always read fresh data from the database
@@ -18,6 +19,9 @@ export default async function EditorPage() {
         order by created_at`
     : [];
   const points = [...new Set(accounts.map((a) => a.point))].sort();
+  const [{ next }] = story
+    ? await sql`select coalesce(max(number), 0) + 1 as next from sources where story_id = ${story.id}`
+    : [{ next: 1 }];
 
   return (
     <main id="main" className="container screen" tabIndex={-1}>
@@ -30,6 +34,11 @@ export default async function EditorPage() {
           {story ? story.title : "No story found"}. Each account appears on the Who says what page with its status.
         </p>
         <AccountForm points={points} />
+
+        <section className="flow--mid" aria-labelledby="source-heading">
+          <h2 id="source-heading">Add a source</h2>
+          <SourceForm nextNumber={next} />
+        </section>
 
         <section className="flow--mid" aria-labelledby="status-heading">
           <h2 id="status-heading">Change a status</h2>
