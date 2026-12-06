@@ -88,6 +88,20 @@ Coverage is global, with a strong focus on Nigeria and Africa. In the long run, 
 - **Not** fully automated journalism. AI cannot publish on its own.
 - **Not**, for now: entertainment or sport news, trading or market data, AI presenter videos, or a native mobile app.
 
+
+### 3.3 Not now (Week 4 MVP)
+
+The Week 4 MVP can launch without these, so they wait until a later phase:
+
+| Not now | Why it can wait | Comes back in |
+|---|---|---|
+| Payments (Paystack subscriptions, FR-43) | Readers pay nothing in Phases 0–2. | Phase 3 |
+| Uploads from readers (Storage, FactCheck FR-41) | Readers upload nothing in Phase 0; story images are fixed files in the app. | Phase 3 |
+| Email (Resend) | Nothing to confirm or remind. The editor sees "saved" on screen instead. | Phase 3 |
+| AI features (Ask GeoLens FR-40, AI drafting, the AI newsroom FR-30) | The Phase 0 story is written and checked by the founder, and AI cannot publish (§8). | Phases 2–3 |
+| Reader accounts and synced bookmarks (FR-23) | "Save this story" stays on the reader's device for now. Only the editor signs in. | Phase 1 |
+| Sharing and link previews (FR-21) | Not needed to test whether the explainer helps. | Phase 1 |
+
 ---
 
 ## 4. Target users
