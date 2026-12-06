@@ -147,3 +147,95 @@ export async function addSource(prevState, formData) {
   revalidatePath("/editor");
   return { ok: true, errors: {}, values: {}, savedNumber: number, savedAt: Date.now() };
 }
+
+const KINDS = ["brief", "timeline", "agree", "disagree"];
+
+// Quick Brief points, timeline entries, and the "where they agree / disagree" summaries.
+export async function addClaim(prevState, formData) {
+  const values = {
+    kind: String(formData.get("kind") ?? "").trim(),
+    heading: String(formData.get("heading") ?? "").trim(),
+    body: String(formData.get("body") ?? "").trim(),
+    event_date: String(formData.get("event_date") ?? "").trim(),
+    status: String(formData.get("status") ?? "").trim(),
+    source_number: String(formData.get("source_number") ?? "").trim(),
+  };
+
+  const errors = {};
+  if (!KINDS.includes(values.kind)) errors.kind = "Choose where this goes.";
+  if (values.kind === "timeline") {
+    if (!values.event_date) errors.event_date = "A timeline entry needs a date.";
+    if (!values.heading) errors.heading = "A timeline entry needs a short title.";
+  }
+  if (values.event_date && (!/^\d{4}-\d{2}-\d{2}$/.test(values.event_date) || Number.isNaN(Date.parse(values.event_date)))) {
+    errors.event_date = "Enter a real date.";
+  }
+  if (values.heading.length > 200) errors.heading = "Keep the title to 200 characters or less.";
+  if (!values.body) errors.body = "Enter the text.";
+  else if (values.body.length > CLAIM_MAX) errors.body = `This is ${values.body.length} characters. Keep it to ${CLAIM_MAX} or less.`;
+  if (!statusKeys.includes(values.status)) errors.status = "Choose a status.";
+
+  let sourceNumber = null;
+  if (values.source_number) {
+    sourceNumber = Number(values.source_number);
+    if (!Number.isInteger(sourceNumber) || sourceNumber < 1) errors.source_number = "The source number must be a whole number, like 3.";
+  }
+
+  const story = await getStory();
+  if (!story) return { ok: false, errors: { form: "The story is missing from the database. Run schema.sql in Neon." }, values };
+
+  let sourceId = null;
+  if (sourceNumber && !errors.source_number) {
+    const rows = await sql`select id from sources where story_id = ${story.id} and number = ${sourceNumber}`;
+    if (rows.length === 0) errors.source_number = `There is no source [${sourceNumber}] yet. Add it first, or leave this blank.`;
+    else sourceId = rows[0].id;
+  }
+
+  if (Object.keys(errors).length > 0) return { ok: false, errors, values };
+
+  try {
+    await sql`
+      insert into claims (story_id, kind, point, body, event_date, status, source_id)
+      values (${story.id}, ${values.kind}, ${values.heading || null}, ${values.body},
+              ${values.event_date || null}, ${values.status}, ${sourceId})`;
+  } catch (error) {
+    console.error("Saving the claim failed:", error);
+    return { ok: false, errors: { form: "We couldn't save it. Please try again." }, values };
+  }
+
+  revalidatePath("/");
+  revalidatePath("/timeline");
+  revalidatePath("/accounts");
+  revalidatePath("/editor");
+  return { ok: true, errors: {}, values: { kind: values.kind }, savedAt: Date.now() };
+}
+
+// The story's background paragraph, and the "last reviewed" date.
+export async function updateStory(prevState, formData) {
+  const background = String(formData.get("background") ?? "").trim();
+  const markReviewed = formData.get("mark_reviewed") === "on";
+
+  if (background.length > 2000) {
+    return { ok: false, message: `The background is ${background.length} characters. Keep it to 2,000 or less.`, values: { background } };
+  }
+
+  const story = await getStory();
+  if (!story) return { ok: false, message: "The story is missing from the database.", values: { background } };
+
+  try {
+    if (markReviewed) {
+      await sql`update stories set background = ${background || null}, reviewed_at = now() where id = ${story.id}`;
+    } else {
+      await sql`update stories set background = ${background || null} where id = ${story.id}`;
+    }
+  } catch (error) {
+    console.error("Updating the story failed:", error);
+    return { ok: false, message: "We couldn't save the story details. Please try again.", values: { background } };
+  }
+
+  revalidatePath("/");
+  revalidatePath("/timeline");
+  revalidatePath("/sources");
+  revalidatePath("/editor");
+  return { ok: true, message: markReviewed ? "Saved and marked as reviewed today" : "Saved", values: { background } };
+}

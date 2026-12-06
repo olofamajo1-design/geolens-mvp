@@ -504,3 +504,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, main:focus-visible {
 .status-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-4); }
 .status-form__msg { flex-basis: 100%; margin: 0; color: var(--color-success); font-weight: 700; }
 .status-form__msg--error { color: var(--color-error); }
+
+/* ===== 7) Editor: checkbox label ===== */
+.checkbox-label { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap-min); font-weight: 400; }
+.checkbox-label input { width: 20px; height: 20px; }

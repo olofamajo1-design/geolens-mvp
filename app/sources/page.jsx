@@ -45,6 +45,10 @@ export default async function SourcesPage() {
           </ol>
         </section>
 
+        {story?.reviewed_on && (
+          <p className="reviewed">Last reviewed by the GeoLens editor on {new Date(story.reviewed_on).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</p>
+        )}
+
         <SaveStory slug={story?.slug ?? "russia-ukraine-war"} />
       </div>
     </main>

@@ -2,57 +2,82 @@ import { connection } from "next/server";
 import { getStory, sql } from "../../lib/db";
 import StatusBadge from "../components/StatusBadge";
 import AccountForm from "./AccountForm";
+import ClaimForm from "./ClaimForm";
 import SourceForm from "./SourceForm";
 import StatusForm from "./StatusForm";
+import StoryForm from "./StoryForm";
 
 export const metadata = { title: "Editor | GeoLens" };
 
-// Editor page: add each side's account (Must 1), change a claim's status (Must 2) and add sources (Must 3).
+const kindLabels = {
+  brief: "Quick Brief",
+  timeline: "Timeline",
+  account: "Account",
+  agree: "Where they agree",
+  disagree: "Where they disagree",
+};
+
+// Editor page: everything the editor writes. Must 1 = accounts, Must 2 = statuses, Must 3 = sources.
 // Assignment 8 adds sign-in so only the editor can open it.
 export default async function EditorPage() {
   await connection(); // always read fresh data from the database
   const story = await getStory();
-  const accounts = story
+  const claims = story
     ? await sql`
-        select id, point, side, body, status from claims
-        where story_id = ${story.id} and kind = 'account'
-        order by created_at`
+        select id, kind, point, side, body, status, event_date::text as event_date from claims
+        where story_id = ${story.id}
+        order by kind, event_date nulls last, created_at`
     : [];
-  const points = [...new Set(accounts.map((a) => a.point))].sort();
+  const points = [...new Set(claims.filter((c) => c.kind === "account").map((c) => c.point))].sort();
   const [{ next }] = story
     ? await sql`select coalesce(max(number), 0) + 1 as next from sources where story_id = ${story.id}`
     : [{ next: 1 }];
+
+  const describe = (c) =>
+    c.kind === "account" ? `${c.side}'s account` : c.kind === "timeline" ? `${c.event_date}: ${c.point}` : kindLabels[c.kind];
 
   return (
     <main id="main" className="container screen" tabIndex={-1}>
       <div className="screen-col flow">
         <div className="flow--tight">
           <p className="eyebrow">Editor</p>
-          <h1>Add a side's account</h1>
+          <h1>Edit the story</h1>
         </div>
-        <p className="summary">
-          {story ? story.title : "No story found"}. Each account appears on the Who says what page with its status.
-        </p>
-        <AccountForm points={points} />
+        <p className="summary">{story ? story.title : "No story found"}. Add sources first, then the claims that point to them.</p>
 
         <section className="flow--mid" aria-labelledby="source-heading">
           <h2 id="source-heading">Add a source</h2>
           <SourceForm nextNumber={next} />
         </section>
 
+        <section className="flow--mid" aria-labelledby="account-heading">
+          <h2 id="account-heading">Add a side's account</h2>
+          <AccountForm points={points} />
+        </section>
+
+        <section className="flow--mid" aria-labelledby="claim-heading">
+          <h2 id="claim-heading">Add a Quick Brief point, timeline entry or summary</h2>
+          <ClaimForm />
+        </section>
+
+        <section className="flow--mid" aria-labelledby="story-heading">
+          <h2 id="story-heading">Background and review</h2>
+          <StoryForm background={story?.background} reviewedOn={story?.reviewed_on} />
+        </section>
+
         <section className="flow--mid" aria-labelledby="status-heading">
           <h2 id="status-heading">Change a status</h2>
-          {accounts.length === 0 && <p>No accounts yet. Add one above.</p>}
+          {claims.length === 0 && <p>Nothing added yet.</p>}
           <ul className="status-list" role="list">
-            {accounts.map((a) => (
-              <li className="account-card" key={a.id}>
+            {claims.map((c) => (
+              <li className="account-card" key={c.id}>
                 <div className="account-head">
-                  <h3>{a.side} says</h3>
-                  <StatusBadge status={a.status} />
+                  <h3>{describe(c)}</h3>
+                  <StatusBadge status={c.status} />
                 </div>
-                <p className="account-who">{a.point}</p>
-                <p>{a.body}</p>
-                <StatusForm id={a.id} status={a.status} label={`${a.side}'s account`} />
+                {c.kind === "account" && <p className="account-who">{c.point}</p>}
+                <p>{c.body}</p>
+                <StatusForm id={c.id} status={c.status} label={describe(c)} />
               </li>
             ))}
           </ul>
