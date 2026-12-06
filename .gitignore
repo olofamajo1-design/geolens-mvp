@@ -1,0 +1,15 @@
+# dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+next-env.d.ts
+
+# secrets: never commit real keys
+.env*
+!.env.example
+
+# logs and tools
+npm-debug.log*
+.vercel/
