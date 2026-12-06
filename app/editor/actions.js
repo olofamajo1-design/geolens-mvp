@@ -63,3 +63,33 @@ export async function addAccount(prevState, formData) {
   revalidatePath("/accounts");
   return { ok: true, errors: {}, values: { point: values.point }, savedAt: Date.now() };
 }
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+// Must 2: the editor changes the status of a claim that is already saved.
+export async function updateStatus(prevState, formData) {
+  const id = String(formData.get("id") ?? "");
+  const status = String(formData.get("status") ?? "");
+
+  if (!UUID.test(id)) return { ok: false, message: "That claim could not be found." };
+  if (!statusKeys.includes(status)) return { ok: false, message: "Choose Confirmed, Disputed, Unverified or Unknown." };
+
+  const story = await getStory();
+  if (!story) return { ok: false, message: "The story is missing from the database." };
+
+  let rows;
+  try {
+    rows = await sql`
+      update claims set status = ${status}
+      where id = ${id} and story_id = ${story.id}
+      returning id`;
+  } catch (error) {
+    console.error("Updating the status failed:", error);
+    return { ok: false, message: "We couldn't update the status. Please try again." };
+  }
+  if (rows.length === 0) return { ok: false, message: "That claim could not be found." };
+
+  revalidatePath("/accounts");
+  revalidatePath("/editor");
+  return { ok: true, message: "Status updated" };
+}

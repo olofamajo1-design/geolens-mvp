@@ -498,3 +498,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, main:focus-visible {
 .field--error select,
 .field--error textarea { border: var(--border-thick) solid var(--color-error); }
 .editor-form .button { justify-self: start; }
+
+/* ===== 6) Change a status (Must 2) ===== */
+.status-list { display: grid; gap: var(--space-4); padding: 0; margin: 0; list-style: none; }
+.status-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-4); }
+.status-form__msg { flex-basis: 100%; margin: 0; color: var(--color-success); font-weight: 700; }
+.status-form__msg--error { color: var(--color-error); }
