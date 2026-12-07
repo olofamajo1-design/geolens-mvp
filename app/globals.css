@@ -508,3 +508,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, main:focus-visible {
 /* ===== 7) Editor: checkbox label ===== */
 .checkbox-label { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap-min); font-weight: 400; }
 .checkbox-label input { width: 20px; height: 20px; }
+
+/* ===== 8) Editor: who is signed in ===== */
+.signed-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.signed-in p { margin: 0; }

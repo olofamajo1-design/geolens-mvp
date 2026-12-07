@@ -8,6 +8,7 @@
     "start": "next start"
   },
   "dependencies": {
+    "@neon/auth": "^0.8.2",
     "@neondatabase/serverless": "^1.2.2",
     "next": "latest",
     "react": "latest",

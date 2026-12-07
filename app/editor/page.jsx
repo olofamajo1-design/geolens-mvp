@@ -1,4 +1,7 @@
+import { redirect } from "next/navigation";
 import { connection } from "next/server";
+import { getEditor } from "../../lib/auth/server";
+import { signOut } from "../auth/actions";
 import { getStory, sql } from "../../lib/db";
 import StatusBadge from "../components/StatusBadge";
 import AccountForm from "./AccountForm";
@@ -18,13 +21,29 @@ const kindLabels = {
 };
 
 // Editor page: everything the editor writes. Must 1 = accounts, Must 2 = statuses, Must 3 = sources.
-// Assignment 8 adds sign-in so only the editor can open it.
+// Only signed-in editors can open it (proxy.js + the check below), and every save checks again.
 export default async function EditorPage() {
   await connection(); // always read fresh data from the database
+
+  // Authentication: who is this? Authorisation: are they allowed to edit?
+  const { user, isEditor } = await getEditor();
+  if (!user) redirect("/auth/sign-in");
+  if (!isEditor) {
+    return (
+      <main id="main" className="container screen" tabIndex={-1}>
+        <div className="screen-col flow">
+          <h1>Not an editor account</h1>
+          <p>You are signed in as {user.email}, but only GeoLens editors can change the story.</p>
+          <form action={signOut}><button type="submit" className="button button--secondary">Sign out</button></form>
+        </div>
+      </main>
+    );
+  }
+
   const story = await getStory();
   const claims = story
     ? await sql`
-        select id, kind, point, side, body, status, event_date::text as event_date from claims
+        select id, kind, point, side, body, status, event_date::text as event_date, created_by from claims
         where story_id = ${story.id}
         order by kind, event_date nulls last, created_at`
     : [];
@@ -44,6 +63,10 @@ export default async function EditorPage() {
           <h1>Edit the story</h1>
         </div>
         <p className="summary">{story ? story.title : "No story found"}. Add sources first, then the claims that point to them.</p>
+        <div className="signed-in">
+          <p>Signed in as <strong>{user.email}</strong></p>
+          <form action={signOut}><button type="submit" className="button button--secondary">Sign out</button></form>
+        </div>
 
         <section className="flow--mid" aria-labelledby="source-heading">
           <h2 id="source-heading">Add a source</h2>
@@ -77,6 +100,7 @@ export default async function EditorPage() {
                 </div>
                 {c.kind === "account" && <p className="account-who">{c.point}</p>}
                 <p>{c.body}</p>
+                {c.created_by !== user.id && <p className="field__hint">Added by another editor (or before sign-in), so only they can change it.</p>}
                 <StatusForm id={c.id} status={c.status} label={describe(c)} />
               </li>
             ))}
