@@ -54,11 +54,11 @@ export async function addAccount(prevState, formData) {
   let sourceNumber = null;
   if (values.source_number) {
     sourceNumber = Number(values.source_number);
-    if (!Number.isInteger(sourceNumber) || sourceNumber < 1) errors.source_number = "The source number must be a whole number, like 3.";
+    if (!Number.isInteger(sourceNumber) || sourceNumber < 1 || sourceNumber > 999) errors.source_number = "The source number must be a whole number from 1 to 999.";
   }
 
   const story = await getStory();
-  if (!story) return { ok: false, errors: { form: "The story is missing from the database. Run schema.sql in Neon." }, values };
+  if (!story) return { ok: false, errors: { form: "The story is missing from the database. Run db/schema.sql in Neon." }, values };
 
   let sourceId = null;
   if (sourceNumber && !errors.source_number) {
@@ -137,14 +137,15 @@ export async function addSource(prevState, formData) {
     errors.published_on = "Enter a real date.";
   }
   if (!values.url) errors.url = "Enter the link to the source.";
-  else {
+  else if (values.url.length > 2000) errors.url = "Keep the link to 2,000 characters or less.";
+  if (!errors.url && values.url) {
     let parsed = null;
     try { parsed = new URL(values.url); } catch {}
     if (!parsed || parsed.protocol !== "https:") errors.url = "Enter a full link that starts with https://";
   }
 
   const story = await getStory();
-  if (!story) return { ok: false, errors: { form: "The story is missing from the database. Run schema.sql in Neon." }, values };
+  if (!story) return { ok: false, errors: { form: "The story is missing from the database. Run db/schema.sql in Neon." }, values };
 
   if (!errors.number && (await findSourceId(story.id, number))) {
     errors.number = `Source [${number}] already exists. Use the next free number.`;
@@ -198,11 +199,11 @@ export async function addClaim(prevState, formData) {
   let sourceNumber = null;
   if (values.source_number) {
     sourceNumber = Number(values.source_number);
-    if (!Number.isInteger(sourceNumber) || sourceNumber < 1) errors.source_number = "The source number must be a whole number, like 3.";
+    if (!Number.isInteger(sourceNumber) || sourceNumber < 1 || sourceNumber > 999) errors.source_number = "The source number must be a whole number from 1 to 999.";
   }
 
   const story = await getStory();
-  if (!story) return { ok: false, errors: { form: "The story is missing from the database. Run schema.sql in Neon." }, values };
+  if (!story) return { ok: false, errors: { form: "The story is missing from the database. Run db/schema.sql in Neon." }, values };
 
   let sourceId = null;
   if (sourceNumber && !errors.source_number) {

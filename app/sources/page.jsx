@@ -36,10 +36,13 @@ export default async function SourcesPage() {
                 <p className="source-publisher">{s.publisher}</p>
                 <p>{s.title}</p>
                 {s.published_on && <p className="source-date">{formatDate(s.published_on)}</p>}
-                <a className="source-link" href={s.url} target="_blank" rel="noopener noreferrer"
-                   aria-label={`Open source ${s.number}: ${s.publisher} (opens in a new tab)`}>
-                  Open source
-                </a>
+                {/* Only https links are shown, even if another kind got into the database somehow. */}
+                {s.url.startsWith("https://") && (
+                  <a className="source-link" href={s.url} target="_blank" rel="noopener noreferrer"
+                     aria-label={`Open source ${s.number}: ${s.publisher} (opens in a new tab)`}>
+                    Open source
+                  </a>
+                )}
               </li>
             ))}
           </ol>
