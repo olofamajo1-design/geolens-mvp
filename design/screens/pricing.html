@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plans | GeoLens</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Source+Serif+4:wght@700&display=swap">
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../components.css">
+  <link rel="stylesheet" href="screens.css">
+  <link rel="stylesheet" href="news.css">
+</head>
+<body data-tier="free">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="design-bar">
+    <div class="container">
+      <div class="wrap">
+        <p><strong>Design sample.</strong> Placeholder content, not real news.</p>
+        <div class="segmented" role="group" aria-label="Preview these screens as a reader on plan">
+          <span>Preview as:</span>
+          <button type="button" data-tier-btn="free" aria-pressed="true">Free</button>
+          <button type="button" data-tier-btn="plus" aria-pressed="false">Plus</button>
+          <button type="button" data-tier-btn="pro" aria-pressed="false">Pro</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="wrap site-header__inner">
+        <a class="wordmark wordmark--small" href="news-home.html" aria-label="GeoLens home"><span class="wordmark__geo">Geo</span><span class="wordmark__lens">Lens</span></a>
+        <div class="site-actions">
+          <a class="button button--secondary t-free" href="sign-in.html">Sign in</a>
+          <a class="button button--primary t-free" href="register.html">Join free</a>
+          <a class="button button--secondary t-paid" href="account.html">My account</a>
+        </div>
+        <nav class="site-nav" aria-label="Sections">
+          <ul role="list">
+          <li><a href="news-home.html">Latest</a></li>
+          <li><a href="breaking.html">Breaking</a></li>
+          <li><a href="sport.html">Sport</a></li>
+          <li><a href="social.html">Social</a></li>
+          <li><a href="street.html">Street</a></li>
+          <li><a href="suggested.html">Suggested</a></li>
+          <li><a href="pricing.html" aria-current="page">Plans</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page" tabindex="-1">
+    <div class="container">
+      <div class="wrap">
+
+
+<div class="page-head">
+  <p class="eyebrow">Plans</p>
+  <h1>Choose how you read</h1>
+  <p class="summary">Start free. Move up when you want more. Verification labels, sources and corrections are free for everyone.</p>
+</div>
+<div class="alert alert--success alert--wide" id="welcome" hidden role="status">
+  <span class="alert__icon" aria-hidden="true">✓</span>
+  <div>
+    <p class="alert__title">You're in</p>
+    <p>Your email is confirmed. Pick a plan, or keep reading for free.</p>
+  </div>
+</div>
+<div class="plans">
+  <section class="plan" aria-labelledby="free-h">
+    <div class="plan__name"><h2 id="free-h">Free</h2></div>
+    <p class="plan__price">₦0 <small>forever</small></p>
+    <ul class="plan__list" role="list">
+      <li><span aria-hidden="true">✓</span><span>The main story and the explainer</span></li>
+      <li><span aria-hidden="true">✓</span><span>Five news items a day</span></li>
+      <li><span aria-hidden="true">✓</span><span>Breaking headlines</span></li>
+      <li><span aria-hidden="true">✓</span><span>Every verification label, source and correction</span></li>
+    </ul>
+    <a class="button button--secondary" href="register.html">Join free</a>
+  </section>
+  <section class="plan plan--featured" aria-labelledby="plus-h">
+    <div class="plan__name"><h2 id="plus-h">Plus</h2><span class="pill pill--plan">Most readers</span></div>
+    <p class="plan__price">₦ — <small>per month · price to confirm</small></p>
+    <ul class="plan__list" role="list">
+      <li><span aria-hidden="true">✓</span><span>Everything in Free</span></li>
+      <li><span aria-hidden="true">✓</span><span>No daily limit</span></li>
+      <li><span aria-hidden="true">✓</span><span>All sections: Sport, Social and Street</span></li>
+      <li><span aria-hidden="true">✓</span><span>Saved stories on every device</span></li>
+    </ul>
+    <a class="button button--primary" href="checkout.html">Choose Plus</a>
+  </section>
+  <section class="plan" aria-labelledby="pro-h2">
+    <div class="plan__name"><h2 id="pro-h2">Pro</h2></div>
+    <p class="plan__price">₦ — <small>per month · price to confirm</small></p>
+    <ul class="plan__list" role="list">
+      <li><span aria-hidden="true">✓</span><span>Everything in Plus</span></li>
+      <li><span aria-hidden="true">✓</span><span>Suggestions picked for you</span></li>
+      <li><span aria-hidden="true">✓</span><span>Full archive</span></li>
+      <li><span aria-hidden="true">✓</span><span>Early alerts <span class="pill">Coming soon</span></span></li>
+    </ul>
+    <a class="button button--secondary" href="checkout.html">Choose Pro</a>
+  </section>
+</div>
+<section class="panel" aria-labelledby="pay-h">
+  <h2 id="pay-h">How you pay</h2>
+  <p>Pay with OPay. You pay on OPay's own secure page, so GeoLens never sees your card or wallet details. Paystack will be added later.</p>
+</section>
+<section class="faq" aria-labelledby="faq-h">
+  <h2 id="faq-h">Questions</h2>
+  <details><summary>Can I cancel any time?</summary><p>Cancellation and refund rules are still to be confirmed.</p></details>
+  <details><summary>What do I need to join?</summary><p>Only your email. We send a 6-digit code to confirm it. There is no password.</p></details>
+  <details><summary>Do paid plans change what is true?</summary><p>No. Plans change how much you can read, not what we publish. Verification labels, sources and corrections are never behind a paywall.</p></details>
+</section>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="wrap">
+        <div class="footer-links">
+          <a href="pricing.html">Plans</a>
+          <a href="quick-brief.html">The Russia–Ukraine explainer</a>
+          <a href="screens-map.html">All screens</a>
+          <a href="#">Privacy notice (to be written)</a>
+          <a href="#">Terms (to be written)</a>
+        </div>
+        <p>GeoLens · Beyond the headlines. Understand the world.</p>
+        <button type="button" class="button button--secondary" id="theme-toggle">Switch to dark theme</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="news.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in | GeoLens</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Source+Serif+4:wght@700&display=swap">
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../components.css">
+  <link rel="stylesheet" href="screens.css">
+  <link rel="stylesheet" href="news.css">
+</head>
+<body data-tier="free">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="design-bar">
+    <div class="container">
+      <div class="wrap">
+        <p><strong>Design sample.</strong> Placeholder content, not real news.</p>
+        <div class="segmented" role="group" aria-label="Preview these screens as a reader on plan">
+          <span>Preview as:</span>
+          <button type="button" data-tier-btn="free" aria-pressed="true">Free</button>
+          <button type="button" data-tier-btn="plus" aria-pressed="false">Plus</button>
+          <button type="button" data-tier-btn="pro" aria-pressed="false">Pro</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="wrap site-header__inner">
+        <a class="wordmark wordmark--small" href="news-home.html" aria-label="GeoLens home"><span class="wordmark__geo">Geo</span><span class="wordmark__lens">Lens</span></a>
+        <div class="site-actions">
+          <a class="button button--secondary t-free" href="sign-in.html">Sign in</a>
+          <a class="button button--primary t-free" href="register.html">Join free</a>
+          <a class="button button--secondary t-paid" href="account.html">My account</a>
+        </div>
+        <nav class="site-nav" aria-label="Sections">
+          <ul role="list">
+          <li><a href="news-home.html">Latest</a></li>
+          <li><a href="breaking.html">Breaking</a></li>
+          <li><a href="sport.html">Sport</a></li>
+          <li><a href="social.html">Social</a></li>
+          <li><a href="street.html">Street</a></li>
+          <li><a href="suggested.html">Suggested</a></li>
+          <li><a href="pricing.html">Plans</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page" tabindex="-1">
+    <div class="container">
+      <div class="wrap">
+
+<div class="auth-card">
+  <ol class="steps" aria-label="Steps">
+    <li aria-current="step">Email</li>
+    <li>Code</li>
+    <li>Plan</li>
+  </ol>
+  <div class="flow--tight">
+    <h1>Sign in</h1>
+    <p class="summary">Enter your email and we will send you a code.</p>
+  </div>
+  <form id="email-form" class="flow" novalidate>
+    <div class="field">
+      <label for="email">Email</label>
+      <p class="field__hint" id="email-hint">We will send a 6-digit code to this address.</p>
+      <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-hint email-error">
+      <p class="field__error" id="email-error" hidden>Enter a valid email address, like name@example.com.</p>
+    </div>
+    <button type="submit" class="button button--primary">Send me a code</button>
+  </form>
+  <p class="small">New here? <a href="register.html">Join for free</a></p>
+  <p class="small">By continuing you agree to the Terms and the Privacy notice (both still to be written). We use your email only to sign you in.</p>
+</div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="wrap">
+        <div class="footer-links">
+          <a href="pricing.html">Plans</a>
+          <a href="quick-brief.html">The Russia–Ukraine explainer</a>
+          <a href="screens-map.html">All screens</a>
+          <a href="#">Privacy notice (to be written)</a>
+          <a href="#">Terms (to be written)</a>
+        </div>
+        <p>GeoLens · Beyond the headlines. Understand the world.</p>
+        <button type="button" class="button button--secondary" id="theme-toggle">Switch to dark theme</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="news.js"></script>
+</body>
+</html>

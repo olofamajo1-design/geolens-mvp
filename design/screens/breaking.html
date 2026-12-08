@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Breaking news | GeoLens</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Source+Serif+4:wght@700&display=swap">
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../components.css">
+  <link rel="stylesheet" href="screens.css">
+  <link rel="stylesheet" href="news.css">
+</head>
+<body data-tier="free">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="design-bar">
+    <div class="container">
+      <div class="wrap">
+        <p><strong>Design sample.</strong> Placeholder content, not real news.</p>
+        <div class="segmented" role="group" aria-label="Preview these screens as a reader on plan">
+          <span>Preview as:</span>
+          <button type="button" data-tier-btn="free" aria-pressed="true">Free</button>
+          <button type="button" data-tier-btn="plus" aria-pressed="false">Plus</button>
+          <button type="button" data-tier-btn="pro" aria-pressed="false">Pro</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="wrap site-header__inner">
+        <a class="wordmark wordmark--small" href="news-home.html" aria-label="GeoLens home"><span class="wordmark__geo">Geo</span><span class="wordmark__lens">Lens</span></a>
+        <div class="site-actions">
+          <a class="button button--secondary t-free" href="sign-in.html">Sign in</a>
+          <a class="button button--primary t-free" href="register.html">Join free</a>
+          <a class="button button--secondary t-paid" href="account.html">My account</a>
+        </div>
+        <nav class="site-nav" aria-label="Sections">
+          <ul role="list">
+          <li><a href="news-home.html">Latest</a></li>
+          <li><a href="breaking.html" aria-current="page">Breaking</a></li>
+          <li><a href="sport.html">Sport</a></li>
+          <li><a href="social.html">Social</a></li>
+          <li><a href="street.html">Street</a></li>
+          <li><a href="suggested.html">Suggested</a></li>
+          <li><a href="pricing.html">Plans</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page" tabindex="-1">
+    <div class="container">
+      <div class="wrap">
+
+
+<div class="page-head">
+  <p class="eyebrow">Breaking</p>
+  <h1>Breaking news</h1>
+  <p class="summary">What is happening now, newest first. Each item shows its source, its time and how sure we are.</p>
+</div>
+<div class="with-rail">
+  <section aria-labelledby="feed-h">
+    <h2 id="feed-h" class="sr-only">Breaking news, newest first</h2>
+    <ul class="feed" role="list">
+      
+<li class="feed-item">
+  <p class="feed-time">3 min ago</p>
+  <div class="flow--tight">
+    <h3><a href="#">Sample headline: officials announce new measures</a></h3>
+    <p class="meta">[Provider] · Update 2 · Source [1]</p>
+    <span class="badge badge--success"><span aria-hidden="true">✓</span> Confirmed</span>
+  </div>
+</li>
+      
+<li class="feed-item">
+  <p class="feed-time">21 min ago</p>
+  <div class="flow--tight">
+    <h3><a href="#">Sample headline: talks resume after a pause</a></h3>
+    <p class="meta">[Provider] · Source [2]</p>
+    <span class="badge badge--neutral"><span aria-hidden="true">?</span> Unverified</span>
+  </div>
+</li>
+      
+<li class="feed-item">
+  <p class="feed-time">48 min ago</p>
+  <div class="flow--tight">
+    <h3><a href="#">Sample headline: markets react to the decision</a></h3>
+    <p class="meta">[Provider] · Source [3]</p>
+    <span class="badge badge--success"><span aria-hidden="true">✓</span> Confirmed</span>
+  </div>
+</li>
+      
+<li class="feed-item">
+  <p class="feed-time">1 h ago</p>
+  <div class="flow--tight">
+    <h3><a href="#">Sample headline: two accounts of the incident</a></h3>
+    <p class="meta">[Provider A] and [Provider B] · Sources [4] [5]</p>
+    <span class="badge badge--warning"><span aria-hidden="true">⚠&#xFE0E;</span> Disputed</span>
+  </div>
+</li>
+      
+<li class="feed-item">
+  <p class="feed-time">2 h ago</p>
+  <div class="flow--tight">
+    <h3><a href="#">Sample headline: flights delayed across the region</a></h3>
+    <p class="meta">[Provider] · Source [6]</p>
+    <span class="badge badge--success"><span aria-hidden="true">✓</span> Confirmed</span>
+  </div>
+</li>
+      
+<li class="feed-item">
+  <p class="feed-time">3 h ago</p>
+  <div class="flow--tight">
+    <h3><a href="#">Sample headline: unconfirmed report of a closure</a></h3>
+    <p class="meta">[Provider] · Source [7]</p>
+    <span class="badge badge--neutral"><span aria-hidden="true">?</span> Unverified</span>
+  </div>
+</li>
+    </ul>
+  </section>
+  <aside class="flow" aria-label="About breaking news">
+    <section class="panel">
+      <h2>How to read this page</h2>
+      <p>Every item names its provider and shows a status. Items change as more is known, and each change shows its time.</p>
+    </section>
+    
+<section class="legend" aria-labelledby="legend-heading">
+  <h2 id="legend-heading">What the labels mean</h2>
+  <dl class="legend-list">
+    <div class="legend-row"><dt><span class="badge badge--success"><span aria-hidden="true">✓</span> Confirmed</span></dt><dd>At least two independent sources, or one original record.</dd></div>
+    <div class="legend-row"><dt><span class="badge badge--warning"><span aria-hidden="true">⚠&#xFE0E;</span> Disputed</span></dt><dd>Sources disagree about it.</dd></div>
+    <div class="legend-row"><dt><span class="badge badge--neutral"><span aria-hidden="true">?</span> Unverified</span></dt><dd>We have not been able to check it yet.</dd></div>
+    <div class="legend-row"><dt><span class="badge badge--outline"><span aria-hidden="true">–</span> Unknown</span></dt><dd>There is no reliable information yet.</dd></div>
+  </dl>
+</section>
+    <section class="paywall t-free">
+      <h2>Early alerts</h2>
+      <p>Pro readers will get early alerts for the sections they follow. <span class="pill">Coming soon</span></p>
+      <a class="button button--secondary" href="pricing.html">See plans</a>
+    </section>
+  </aside>
+</div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="wrap">
+        <div class="footer-links">
+          <a href="pricing.html">Plans</a>
+          <a href="quick-brief.html">The Russia–Ukraine explainer</a>
+          <a href="screens-map.html">All screens</a>
+          <a href="#">Privacy notice (to be written)</a>
+          <a href="#">Terms (to be written)</a>
+        </div>
+        <p>GeoLens · Beyond the headlines. Understand the world.</p>
+        <button type="button" class="button button--secondary" id="theme-toggle">Switch to dark theme</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="news.js"></script>
+</body>
+</html>
