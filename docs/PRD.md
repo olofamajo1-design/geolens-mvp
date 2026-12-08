@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | **Product** | GeoLens AI |
-| **Version** | **2.0** |
+| **Version** | **2.1 (draft, not yet approved)** |
 | **Date** | 29 November 2026 |
 | **Owner** | Founder (Product Lead and Human Editor-in-Chief) |
 | **Status** | **Draft for review.** Phase 0 (validation) is approved to proceed. Phases 1–3 are proposed and depend on Phase 0 results. |
@@ -20,6 +20,7 @@
 | 1.1 | — | "Master PRD" (full vision). Not in this repository: **TO CONFIRM** location; this document supersedes it for planning. |
 | 1.4 | 24 Nov 2026 | Classroom validation PRD (Russia–Ukraine test only) |
 | **2.0** | 29 Nov 2026 | Full rewrite. Covers the whole product in phases; adds user stories, acceptance criteria, non-functional requirements, build status, release plan and open questions. Aligns the target user across all docs. |
+| **2.1 (draft)** | 8 Dec 2026 | Adds Phase 1b: reader sign-up with an emailed code, Free / Plus / Pro plans, OPay payments (Paystack later), and Breaking, Sport, Social and Street news sections from a licensed feed, with suggested news. Moves payments, sign-in email and reader accounts out of "Not now". **For founder review before commit.** |
 
 **Related documents**
 
@@ -83,10 +84,10 @@ Coverage is global, with a strong focus on Nigeria and Africa. In the long run, 
 
 ### 3.2 Non-goals
 
-- **Not** a breaking-news wire. We go deeper and slower, not faster.
+- **Not** a raw breaking-news wire. Breaking items always show their source, time and verification status, and the explainer remains the core product. *(Revised in 2.1 draft.)*
 - **Not** an opinion outlet. We show competing views; we do not take sides.
 - **Not** fully automated journalism. AI cannot publish on its own.
-- **Not**, for now: entertainment or sport news, trading or market data, AI presenter videos, or a native mobile app.
+- **Not**, for now: entertainment news, trading or market data, AI presenter videos, or a native mobile app. *(Sport news moved into scope in the 2.1 draft.)*
 
 
 ### 3.3 Not now (Week 4 MVP)
@@ -95,11 +96,11 @@ The Week 4 MVP can launch without these, so they wait until a later phase:
 
 | Not now | Why it can wait | Comes back in |
 |---|---|---|
-| Payments (Paystack subscriptions, FR-43) | Readers pay nothing in Phases 0–2. | Phase 3 |
+| ~~Payments (Paystack subscriptions, FR-43)~~ | **Moved forward (2.1 draft):** paid Plus and Pro plans, OPay first and Paystack later (FR-52, FR-53). Phase 0 itself stays free. | Phase 1b |
 | Uploads from readers (Storage, FactCheck FR-41) | Readers upload nothing in Phase 0; story images are fixed files in the app. | Phase 3 |
-| Email (Resend) | Nothing to confirm or remind. The editor sees "saved" on screen instead. | Phase 3 |
+| Email (Resend) | **Partly moved forward (2.1 draft):** the sign-in code email (FR-50). Reminders and newsletters stay out. | Phase 1b |
 | AI features (Ask GeoLens FR-40, AI drafting, the AI newsroom FR-30) | The Phase 0 story is written and checked by the founder, and AI cannot publish (§8). | Phases 2–3 |
-| Reader accounts and synced bookmarks (FR-23) | "Save this story" stays on the reader's device for now. Only the editor signs in. | Phase 1 |
+| ~~Reader accounts and synced bookmarks (FR-23)~~ | **Moved forward (2.1 draft):** accounts use an emailed code (FR-50) and plans (FR-51). Synced bookmarks stay in Phase 1. | Phase 1b |
 | Sharing and link previews (FR-21) | Not needed to test whether the explainer helps. | Phase 1 |
 
 ---
@@ -124,6 +125,7 @@ Full personas: [persona.md](persona.md). Long-term the product aims for global r
 |---|---|---|---|---|
 | **0** | **Validation** (now → Dec 2026) | Prove the integrated explainer helps | 1 real Russia–Ukraine explainer; the 3 Must features; 5-reader comparison test; demand test | Phase 0 targets met (Section 11.1) |
 | **1** | **Reader beta** (Q1 2027, *proposed*) | Prove people come back | 10–20 real, human-approved explainers; accounts and synced bookmarks; sharing; analytics | 7-day return ≥ 25% among beta readers |
+| **1b** | **Plans and news sections** (*proposed, draft*) | Prove people will register and pay | Email-code sign-up; Free, Plus and Pro plans; OPay payments (Paystack later); Breaking, Sport, Social and Street sections from a licensed feed; suggested news; responsive design | To be defined. Candidates: registrations, free-to-paid conversion, feed licence verified, 0 unsourced items |
 | **2** | **Newsroom launch** (Q2 2027, *proposed*) | Sustainable publishing | AI newsroom drafting with human approval; target **5 stories/day**; live ingestion (GDELT, World Bank) | Editorial quality and cost targets met |
 | **3** | **Interactive features** (H2 2027, *proposed*) | Deeper engagement and revenue | Ask GeoLens, FactCheck, maps, forecasts, subscription (Paystack) | To be defined after Phase 2 |
 
@@ -154,6 +156,13 @@ Priority: **M** = Must, **S** = Should, **C** = Could, **W** = Won't (this phase
 | US-15 | reader | ask a follow-up question about a story | I get answers specific to me | C | 3 |
 | US-16 | reader | submit a claim or link to be checked | I can verify something I saw | C | 3 |
 | US-17 | reader | see an AI presenter video | — | W | — |
+| US-18 | new reader | register with only my email and a code sent to me | I can join without a password | S | 1b |
+| US-19 | reader | compare the Free, Plus and Pro plans | I know what I would get for paying | S | 1b |
+| US-20 | reader | pay for Plus or Pro with OPay | I can subscribe with a method I already use | S | 1b |
+| US-21 | reader | open Breaking, Sport, Social and Street news | I can follow what is happening now | S | 1b |
+| US-22 | reader | see the source, time and verification status on every news item | I can judge what to trust | M | 1b |
+| US-23 | reader | see suggested news and why it was suggested | I find more worth reading | C | 1b |
+| US-24 | reader | use all of this on a phone and on a desktop | I can read wherever I am | M | 1b |
 
 ---
 
@@ -194,6 +203,21 @@ Priority: **M** = Must, **S** = Should, **C** = Could, **W** = Won't (this phase
 | FR-24 | Privacy-respecting analytics | Tracks the events in [metrics.md](metrics.md) with no personal data beyond what a consented account needs. |
 | FR-25 | Editor approval screen | Editor with MFA sees the exact version, its claims, citations and media, and can approve or reject. Any edit invalidates the approval. |
 
+### 7.3b Phase 1b — Plans and news sections *(draft, 2.1)*
+
+| ID | Requirement | Acceptance criteria |
+|---|---|---|
+| FR-50 | Email-code registration | Email is the only field. A 6-digit code is emailed and must be entered before the account exists. Codes expire and can be re-sent; wrong attempts are limited (exact limits **TO CONFIRM**). No password. |
+| FR-51 | Plans: Free, Plus, Pro | A reader's plan is stored in the database and read on the server. The browser is never trusted to say which plan it has. Free: the main story and a daily limit of news items. Plus: everything, no daily limit, synced saved stories. Pro: Plus, plus early alerts, full archive and tailored suggestions. Prices in naira **TO CONFIRM**. |
+| FR-52 | OPay checkout (first gateway) | The server creates the payment. The reader pays on OPay's own page, so GeoLens never handles card details. The plan changes only after a server-to-server confirmation whose signature is verified and whose amount matches the plan price. Test mode until live payments are separately authorised. |
+| FR-53 | Paystack (second gateway) | Added after OPay works. Same rules as FR-52, including signature verification of every webhook. |
+| FR-54 | News sections | Breaking, Sport, Social and Street each list items from a licensed feed, showing provider, time and a link to the original. Only feeds with verified terms are used (NFR-08). Items with no recognised source stay in review. |
+| FR-55 | Verification on news items | Every Social and Street item, and every Breaking item that makes a claim, carries a status (FR-04) and a source (FR-05). |
+| FR-56 | Suggested news | Starts rule-based (same section, recent, related to saved stories). Each suggestion says why it is shown. Uses no personal data beyond the signed-in account. No AI in this phase. |
+| FR-57 | Plan limits | Limits are enforced on the server and in the database, not only hidden on screen. Verification labels, sources and corrections are never behind a paywall. |
+| FR-58 | Responsive design | Every screen works from 360 px to a desktop of 1280 px or wider, meets NFR-02 and NFR-03, and supports light and dark themes. |
+| FR-59 | Account page | Shows the plan, the renewal date and how to change or cancel. Refund rules **TO CONFIRM**. |
+
 ### 7.4 Phase 2 — Newsroom
 
 | ID | Requirement | Acceptance criteria |
@@ -228,6 +252,8 @@ These rules apply in **every** phase.
 7. **Corrections.** Keep a visible correction history; never silently edit.
 8. **Sensitive content.** No graphic imagery. Casualty figures must always be attributed and dated.
 9. **Test content.** The Phase 0 story is written and checked by the founder; AI may assist with drafting only.
+10. **Feed items.** Items from a licensed feed show the provider, the time and a link to the original. They are labelled as coming from the feed, not as written by GeoLens, until a human has reviewed them. *(Draft, 2.1.)*
+11. **Paywalls never hide trust information.** Plans may limit how much a reader can read, but never hide verification status, sources or corrections. *(Draft, 2.1.)*
 
 ---
 
@@ -271,6 +297,8 @@ These rules apply in **every** phase.
 | NFR-08 | **Data licensing** | Ingest only from sources with verified terms; store metadata only unless licensed; expire records per licence (≤ 30 days by default). |
 | NFR-09 | **Auditability** | Every approval, release, withdrawal and correction is logged with actor and time; the log cannot be edited by application roles. |
 | NFR-10 | **Quality** | `npm run check` (types, unit tests, build, smoke test) passes on every pull request; browser tests cover the reader journey. |
+| NFR-11 | **Payment security** | Every payment webhook is verified by signature before it changes anything. The plan and amount come from the server, never the browser. No card data is stored or logged. Secret keys stay on the server (never `NEXT_PUBLIC_`). Test mode until live payments are authorised. |
+| NFR-12 | **Sign-in security** | Sign-in codes expire, are single-use and are rate-limited. Responses do not reveal whether an email already has an account. Emails are collected only with a privacy notice (NFR-05). |
 
 ---
 
@@ -337,6 +365,9 @@ Detailed journeys: [user-journeys.md](user-journeys.md).
 | Contracts | JSON Schema (Draft 2020-12), validators generated with Ajv at build time | Built |
 | AI provider | OpenAI | **Not integrated** |
 | Payments / email / maps | Paystack (sandbox), Resend, MapLibre + Stadia Maps | **Not integrated** |
+| Reader sign-in codes *(2.1 draft)* | Neon Auth email one-time codes (supported by the installed package; must be switched on in the Neon console) | Not integrated |
+| Payment gateways *(2.1 draft)* | OPay first, Paystack second. OPay's API details and merchant account **TO CONFIRM** | Not integrated |
+| News feed *(2.1 draft)* | A licensed provider, **TO CONFIRM** | Not chosen |
 | News sources | GDELT DOC API, World Bank Indicators | Pilot built; **live disabled** |
 
 **External dependencies and blockers**
@@ -380,6 +411,12 @@ Full register: [risk-register.md](risk-register.md).
 | Q4 | What is the business model: free with ads, subscription, or institutional (schools, NGOs)? | Founder | Before Phase 3 |
 | Q5 | Which hosting and domain will the beta use? | Founder | Before Phase 1 |
 | Q6 | Is a legal or data-protection review needed before collecting beta emails? | Founder | Before demand test |
+| Q7 | What does each plan cost per month in naira, and is there a yearly price? | Founder | Before the pricing page is built |
+| Q8 | Which licensed news feed will supply Breaking, Sport, Social and Street, and do its terms allow showing items to paying readers? | Founder | Before Phase 1b |
+| Q9 | What does "Street news" mean here: local reports from the feed, or something readers can submit? (Reader submissions would need moderation and a legal review.) | Founder | Before the Street screen is built |
+| Q10 | Does the founder have an OPay merchant account, and who authorises live payments? | Founder | Before live payments |
+| Q11 | Refund, cancellation and tax (VAT) rules for subscriptions? | Founder | Before live payments |
+| Q12 | Which Free-plan daily limit is right (for example 5 items a day)? | Founder | Before gating is built |
 
 ---
 
